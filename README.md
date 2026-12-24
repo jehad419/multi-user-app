@@ -25,21 +25,7 @@ A role based application with three different user types, each having specific p
 
 ## Permission Hierarchy
 
-```text
-                 ADMIN
-                   |
-          Application-wide Control
-                   |
-          +--------+--------+
-          |                 |
-       MANAGER             STAFF
-          |                 |
-   Company-level       Task-level
-      Control             Access
-          |
-   Manages Staff
-   Within Own Company
-```
+[User Permission Flow](images/flow.png)
 
 ## Project Purpose
 
