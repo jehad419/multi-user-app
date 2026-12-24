@@ -25,7 +25,7 @@ A role based application with three different user types, each having specific p
 
 ## Permission Hierarchy
 
-[User Permission Flow](images/flow.png)
+![User Permission Flow](./images/flow.png)
 
 ## Project Purpose
 
