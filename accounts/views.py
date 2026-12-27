@@ -9,6 +9,9 @@ from rest_framework import status
 from .models import Company , User
 from .serializers import CompanySerializer , UserSerializer
 from .permissions import IsAdmin, IsAdminOrManager
+from django.db.models import Q
+from django.shortcuts import get_object_or_404
+
 
 class CompanyListCreateView(APIView):
     permission_classes = [IsAdmin]
@@ -129,13 +132,43 @@ class CompanyDetilView(APIView):
 class UserDetailView(APIView):
     permission_classes = [IsAuthenticated]
 
-    def get_object(self, pk , request):
-        try:
-            return User.objects.get(pk=pk)
-        except User.DoesNotExist:
-            return None
+    def get_object(self, request, pk):
+        user = request.user
+        if user.role == 'admin':
+            queryset = User.objects.all()
+        elif user.role == 'manager':
+            queryset = User.objects.filter(
+                Q(id=user.id) |
+                Q(company=user.company, role='staff')
+            )
+        elif user.role == 'staff':
+            queryset = User.objects.filter(id=user.id)
+        else:
+            queryset = User.objects.none()
+        return get_object_or_404(queryset,pk=pk)
+        
 
-    def get(self, pk , request):
-        users = self.get_object(pk)
-        serializer = UserSerializer(users)
+    def get(self, request , pk):
+        user = self.get_object(request, pk)
+        serializer = UserSerializer(user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def put(self, request, pk):
+        user = self.get_object(request, pk)
+        serializer = UserSerializer(user , data = request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
         return Response(serializer.data)
+
+    def patch(self, request, pk):
+        user = self.get_object(request, pk)
+        serializer = UserSerializer(user , data = request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, pk):
+        user = self.get_object(request, pk)
+        user.delete()
+        return Response({"message":"Deleted Successfully"})
+    
