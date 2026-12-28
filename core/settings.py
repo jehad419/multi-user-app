@@ -42,7 +42,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'accounts',
+    'inventory',
 
+    'rest_framework',
     'rest_framework_simplejwt',
 
     
