@@ -1,3 +1,5 @@
+from pyexpat import model
+
 from . models import Category, Company, Customer, Product
 from rest_framework import serializers
 
@@ -17,6 +19,6 @@ class ProductSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
 
     class Meta:
-        mdoel = Product
+        model = Product
         fields = '__all__'
         read_only_fields = ['company']

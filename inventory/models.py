@@ -24,6 +24,7 @@ class Category(models.Model):
         return self.name
 
 class Product(models.Model):
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, null=True, related_name='product')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, related_name='product')
     name = models.CharField(max_length=200)
     sku = models.CharField(max_length=50)
